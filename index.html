@@ -10,7 +10,7 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set','autoConfig',false,'186328036458118');
 fbq('init','186328036458118');
-fbq('track','PageView',{content_name:'Mapa Escolar 2027 CAS',origem:(new URLSearchParams(location.search).get('origem')||new URLSearchParams(location.search).get('utm_source')||'direto').toLowerCase().slice(0,40)});
+fbq('track','PageView',{content_name:'Mapa Escolar 2027 CAS',content_category:'quiz',origem:(new URLSearchParams(location.search).get('origem')||new URLSearchParams(location.search).get('utm_source')||'direto').toLowerCase().slice(0,40)},{eventID:'mapa-pageview-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)});
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=186328036458118&ev=PageView&noscript=1"></noscript>
 <!-- End Meta Pixel Code -->
@@ -370,7 +370,7 @@ const $=id=>document.getElementById(id);
 Object.entries(segments).forEach(([key,s])=>{
  const b=document.createElement('button');b.className='opt';b.type='button';b.setAttribute('aria-pressed','false');
  b.innerHTML=`<strong>${s.label}</strong><span>${s.detail}</span>`;
- b.onclick=()=>{if(window.fbq)fbq('trackCustom','MapaIniciado',{content_name:'Mapa Escolar 2027 CAS',origem,etapa:s.label});document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false')});b.classList.add('selected');b.setAttribute('aria-pressed','true');setTimeout(()=>{segmentKey=key;index=0;answers=[];$('start').classList.add('hidden');$('quiz').classList.remove('hidden');render()},220)};
+ b.onclick=()=>{if(window.fbq){fbq('track','ViewContent',{content_name:'Mapa Escolar 2027 CAS',content_category:'quiz',origem,etapa:s.label},{eventID:'mapa-viewcontent-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)});fbq('trackCustom','MapaIniciado',{content_name:'Mapa Escolar 2027 CAS',origem,etapa:s.label},{eventID:'mapa-iniciado-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)});}document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed','false')});b.classList.add('selected');b.setAttribute('aria-pressed','true');setTimeout(()=>{segmentKey=key;index=0;answers=[];$('start').classList.add('hidden');$('quiz').classList.remove('hidden');render()},220)};
  $('segments').appendChild(b);
 });
 function render(){
@@ -424,7 +424,7 @@ function showResult(){
  else if(score<=Math.round(max*0.72)){title='Vale ajustar agora';text='Pelo que você contou, alguns pontos merecem atenção. Ajustar a rotina agora pode evitar que a dificuldade aumente.'}
  else{title='Não espere a nota cair';text='Pelo que você contou, várias dificuldades aparecem juntas no dia a dia. Vale conversar com a pedagoga Fabiana Garrat para pensar no melhor apoio para seu filho(a).'}
  track('resultado',{nome:leadData.nome,whatsapp:leadData.whatsapp,consentimento:leadData.consentimento,etapa:s.label,resultado:title,pontuacao:score+'/'+max,perguntas_respostas:answers});
- if(window.fbq)fbq('track','Lead',{content_name:'Mapa Escolar 2027 CAS',origem,etapa:s.label,resultado:title,pontuacao:score+'/'+max});
+ if(window.fbq)fbq('track','Lead',{content_name:'Mapa Escolar 2027 CAS',content_category:'quiz',origem,etapa:s.label,resultado:title,pontuacao:score+'/'+max},{eventID:'mapa-lead-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)});
  const msg=`Olá! Sou ${leadData.nome}. Fiz o Mapa Escolar 2027 do CAS. Etapa: ${s.label} (${s.detail}). Resultado: ${title} (${score}/${max}). Origem: ${origem}. Quero saber sobre Matrículas 2027.`;
  const wa='https://wa.me/5521982093570?text='+encodeURIComponent(msg);
  $('result').innerHTML=`
@@ -440,7 +440,7 @@ function showResult(){
  </div>
  <p class="small">Orientação educacional inicial baseada nas observações da família. Não é avaliação psicopedagógica, diagnóstico ou laudo, e não substitui a escola nem profissionais de saúde/educação que acompanhem seu filho(a).</p>`;
  $('result').classList.remove('hidden');
- $('waBtn').onclick=()=>{if(window.fbq)fbq('track','Contact',{content_name:'Mapa Escolar 2027 CAS',origem,etapa:s.label,resultado:title});track('whatsapp',{nome:leadData.nome,whatsapp:leadData.whatsapp,consentimento:leadData.consentimento,etapa:s.label,resultado:title,pontuacao:score+'/'+max,perguntas_respostas:answers});};
+ $('waBtn').onclick=()=>{if(window.fbq)fbq('track','Contact',{content_name:'Mapa Escolar 2027 CAS',content_category:'quiz',origem,etapa:s.label,resultado:title},{eventID:'mapa-contact-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)});track('whatsapp',{nome:leadData.nome,whatsapp:leadData.whatsapp,consentimento:leadData.consentimento,etapa:s.label,resultado:title,pontuacao:score+'/'+max,perguntas_respostas:answers});};
  $('shareBtn').onclick=async()=>{
   const data={title:document.title,text:'Fiz o Mapa Escolar 2027 do CAS. Faça também e veja o próximo passo para seu filho(a).',url:location.href};
   if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}

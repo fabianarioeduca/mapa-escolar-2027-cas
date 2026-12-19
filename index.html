@@ -254,7 +254,7 @@ html[data-mode="night"] .lg-credit{color:#7E85B3}
 </main>
 <script>
 // Cole aqui a URL /exec do Apps Script ligado à planilha CAS Quiz 2027.
-const TRACKING_ENDPOINT='';
+const TRACKING_ENDPOINT='https://script.google.com/macros/s/AKfycbylPzyBcgqb6KIVfdzAAFJJpjR5ymm7FJ3cmnKOT6fzVQ66SnKK6JBOtAqgCO3jIACCpw/exec';
 const params=new URLSearchParams(location.search);
 const origem=(params.get('origem')||params.get('utm_source')||'direto').toLowerCase().slice(0,40);
 const utmCampaign=(params.get('utm_campaign')||'quiz2027').slice(0,60);
